@@ -208,7 +208,7 @@ source: Breiman, L. (2001). Random Forests. *Machine Learning* 45, 5–32.
 :::
 
 ::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
-Start: pixels in band space, **without labels** – no pixel is marked as water or forest. We give the computer only the band values and k, the number of clusters.
+Start: pixels in band space, **without labels** – no pixel is marked as water or forest. We give the computer only the band values and k. No colours yet: a pixel can only belong to a cluster once there are centres.
 :::
 
 ---
@@ -230,7 +230,7 @@ Start: pixels in band space, **without labels** – no pixel is marked as water 
 :::
 
 ::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
-k = 2: two centres, blue and red, are placed at random positions. Blue and red are only tags, not water or forest.
+k = 2: two centres, blue and red, are placed at random positions. Blue and red are only tags, not water or forest. Only the centres have colours so far; the pixels get theirs in step 3.
 :::
 
 ---
@@ -274,7 +274,7 @@ The line joins all points that are equally far from both centres: it splits the 
 :::
 
 ::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
-Every pixel takes the colour of the nearer centre: the first two rough clusters.
+Every pixel takes the colour of the nearer centre: the first two rough clusters. Colour now means *nearest centre*, not a label – it can still change in the next rounds.
 :::
 
 ---
