@@ -170,11 +170,251 @@ source: Breiman, L. (2001). Random Forests. *Machine Learning* 45, 5–32.
 ---
 <!-- slide template="[[tpl-geo-default-slide]]" -->
 ::: title
-## k-means: clustering without labels
+## From Random Forest to k-means: take the labels away
 :::
-<grid drag="13 26" drop="80 53" bg="#ffB73F"/>
 
-::: block <!-- element style="font-size: 44px; " align="left" drag="52 75" drop="0 15"-->
+::: block <!-- element drag="55 70" drop="0 0" -->
+![[Drawing 2023-01-10 00.31.47.excalidraw.png]]
+:::
+
+::: block <!-- element drag="42 70" drop="58 0" -->
+![[Drawing 2023-01-17 23.12.20.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:34px" align="topleft" drag="46 28" drop="5 72" -->
+**Random Forest (supervised):** every training pixel has a label – its colour. Each tree learns *where to cut* between the colours (one tree shown).
+:::
+
+::: block <!-- element style="font-size:34px" align="topleft" drag="42 28" drop="58 72" -->
+**k-means (unsupervised):** the same kind of plot (two bands shown, one point per pixel), but **no labels**. The only clue is *distance*: pixels with similar spectra lie close together.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. Choose k, the number of clusters (here 2; in the lab 4)
+2. Put k centres at random
+3. Assign every pixel to the nearest centre
+4. Move each centre to the mean of its pixels
+5. Repeat 3–4 until nothing moves
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+Start: pixels in band space, **without labels** – no pixel is marked as water or forest. We give the computer only the band values and k, the number of clusters.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20A.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. **Choose k, the number of clusters (here 2; in the lab 4)**
+2. **Put k centres at random**
+3. Assign every pixel to the nearest centre <!-- element style="color:#999" -->
+4. Move each centre to the mean of its pixels <!-- element style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- element style="color:#999" -->
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+k = 2: two centres, blue and red, are placed at random positions. Blue and red are only tags, not water or forest.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20B.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- element style="color:#999" -->
+2. Put k centres at random <!-- element style="color:#999" -->
+3. **Assign every pixel to the nearest centre**
+4. Move each centre to the mean of its pixels <!-- element style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- element style="color:#999" -->
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+The line joins all points that are equally far from both centres: it splits the band space in two.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20C.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- element style="color:#999" -->
+2. Put k centres at random <!-- element style="color:#999" -->
+3. **Assign every pixel to the nearest centre**
+4. Move each centre to the mean of its pixels <!-- element style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- element style="color:#999" -->
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+Every pixel takes the colour of the nearer centre: the first two rough clusters.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20D.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- element style="color:#999" -->
+2. Put k centres at random <!-- element style="color:#999" -->
+3. Assign every pixel to the nearest centre <!-- element style="color:#999" -->
+4. **Move each centre to the mean of its pixels**
+5. Repeat 3–4 until nothing moves <!-- element style="color:#999" -->
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+The centres move to the mean of their pixels (dashed squares), and the equal-distance line moves with them.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20E.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- element style="color:#999" -->
+2. Put k centres at random <!-- element style="color:#999" -->
+3. **Assign every pixel to the nearest centre**
+4. Move each centre to the mean of its pixels <!-- element style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- element style="color:#999" -->
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+Round 2: pixels that are now on the other side of the line change colour.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20F.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- element style="color:#999" -->
+2. Put k centres at random <!-- element style="color:#999" -->
+3. Assign every pixel to the nearest centre <!-- element style="color:#999" -->
+4. **Move each centre to the mean of its pixels**
+5. Repeat 3–4 until nothing moves <!-- element style="color:#999" -->
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+The centres move again, each to the mean of all the pixels it now holds, and the line swings round with them.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20G.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- element style="color:#999" -->
+2. Put k centres at random <!-- element style="color:#999" -->
+3. **Assign every pixel to the nearest centre**
+4. Move each centre to the mean of its pixels <!-- element style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- element style="color:#999" -->
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+Round 3: three more pixels are now on the other side of the line, nearer to the other new (dashed) centre, and change colour.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20H.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- element style="color:#999" -->
+2. Put k centres at random <!-- element style="color:#999" -->
+3. Assign every pixel to the nearest centre <!-- element style="color:#999" -->
+4. Move each centre to the mean of its pixels <!-- element style="color:#999" -->
+5. **Repeat 3–4 until nothing moves**
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+The centres hardly move, and no pixel changes side any more …
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" data-transition="none" -->
+::: title
+## k-means step by step (here k = 2)
+:::
+
+::: block <!-- element drag="50 100" drop="0 0" -->
+![[Drawing 2023-01-17 23.12.20I.excalidraw.png]]
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 52" drop="53 6" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- element style="color:#999" -->
+2. Put k centres at random <!-- element style="color:#999" -->
+3. Assign every pixel to the nearest centre <!-- element style="color:#999" -->
+4. Move each centre to the mean of its pixels <!-- element style="color:#999" -->
+5. **Repeat 3–4 until nothing moves**
+:::
+
+::: block <!-- element style="font-size:38px" align="topleft" drag="47 40" drop="53 60" -->
+… so k-means stops: **2 clusters**. In Earth Engine they come out as cluster 0 and cluster 1 – numbers, not names. Check on the map what each cluster is: water, forest or a mix of classes.
+:::
+
+---
+<!-- slide template="[[tpl-geo-default-slide]]" -->
+::: title
+## k-means in Earth Engine
+:::
+::: block <!-- element style="font-size: 40px; " align="left" drag="42 75" drop="0 15"-->
 1. Choose **k** (number of clusters) – e.g. 4, the same as your supervised classes
 2. Put k centres at random in the band space
 3. Assign every pixel to the nearest centre
@@ -182,9 +422,7 @@ source: Breiman, L. (2001). Random Forests. *Machine Learning* 45, 5–32.
 5. Repeat 3–4 until nothing moves
 :::
 
-<!-- TODO image: simple 2-D scatter (NIR vs red) with 4 colored clusters and centroids. Could be drawn in Excalidraw in the same style as the RF drawings. -->
-
-::: block <!-- element style="font-size: 36px;" align="left" drag="45 75" drop="55 15" bg="#e8f4f8" pad="15px"-->
+::: block <!-- element style="font-size: 36px;" align="left" drag="56 80" drop="44 12" bg="#e8f4f8" pad="15px"-->
 ```javascript
 var clusterSample = composite.sample({
   region: aoi, scale: 10, numPixels: 5000, seed: 42});

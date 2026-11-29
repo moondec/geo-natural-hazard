@@ -554,7 +554,781 @@ source: Breiman, L. (2001). Random Forests. *Machine Learning* 45, 5–32.
 
  <div class="block">
 
-## k-means: clustering without labels
+## From Random Forest to k-means: take the labels away
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 70%; width: 55%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-10 00.31.47.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 58%; top: 0%; height: 70%; width: 42%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 34px; position: absolute; left: 5%; top: 72%; height: 28%; width: 46%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+**Random Forest (supervised):** every training pixel has a label – its colour. Each tree learns *where to cut* between the colours (one tree shown).
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 34px; position: absolute; left: 58%; top: 72%; height: 28%; width: 42%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+**k-means (unsupervised):** the same kind of plot (two bands shown, one point per pixel), but **no labels**. The only clue is *distance*: pixels with similar spectra lie close together.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. Choose k, the number of clusters (here 2; in the lab 4)
+2. Put k centres at random
+3. Assign every pixel to the nearest centre
+4. Move each centre to the mean of its pixels
+5. Repeat 3–4 until nothing moves
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+Start: pixels in band space, **without labels** – no pixel is marked as water or forest. We give the computer only the band values and k, the number of clusters.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20A.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. **Choose k, the number of clusters (here 2; in the lab 4)**
+2. **Put k centres at random**
+3. Assign every pixel to the nearest centre <!-- .element: style="color:#999" -->
+4. Move each centre to the mean of its pixels <!-- .element: style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- .element: style="color:#999" -->
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+k = 2: two centres, blue and red, are placed at random positions. Blue and red are only tags, not water or forest.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20B.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- .element: style="color:#999" -->
+2. Put k centres at random <!-- .element: style="color:#999" -->
+3. **Assign every pixel to the nearest centre**
+4. Move each centre to the mean of its pixels <!-- .element: style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- .element: style="color:#999" -->
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+The line joins all points that are equally far from both centres: it splits the band space in two.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20C.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- .element: style="color:#999" -->
+2. Put k centres at random <!-- .element: style="color:#999" -->
+3. **Assign every pixel to the nearest centre**
+4. Move each centre to the mean of its pixels <!-- .element: style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- .element: style="color:#999" -->
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+Every pixel takes the colour of the nearer centre: the first two rough clusters.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20D.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- .element: style="color:#999" -->
+2. Put k centres at random <!-- .element: style="color:#999" -->
+3. Assign every pixel to the nearest centre <!-- .element: style="color:#999" -->
+4. **Move each centre to the mean of its pixels**
+5. Repeat 3–4 until nothing moves <!-- .element: style="color:#999" -->
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+The centres move to the mean of their pixels (dashed squares), and the equal-distance line moves with them.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20E.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- .element: style="color:#999" -->
+2. Put k centres at random <!-- .element: style="color:#999" -->
+3. **Assign every pixel to the nearest centre**
+4. Move each centre to the mean of its pixels <!-- .element: style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- .element: style="color:#999" -->
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+Round 2: pixels that are now on the other side of the line change colour.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20F.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- .element: style="color:#999" -->
+2. Put k centres at random <!-- .element: style="color:#999" -->
+3. Assign every pixel to the nearest centre <!-- .element: style="color:#999" -->
+4. **Move each centre to the mean of its pixels**
+5. Repeat 3–4 until nothing moves <!-- .element: style="color:#999" -->
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+The centres move again, each to the mean of all the pixels it now holds, and the line swings round with them.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20G.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- .element: style="color:#999" -->
+2. Put k centres at random <!-- .element: style="color:#999" -->
+3. **Assign every pixel to the nearest centre**
+4. Move each centre to the mean of its pixels <!-- .element: style="color:#999" -->
+5. Repeat 3–4 until nothing moves <!-- .element: style="color:#999" -->
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+Round 3: three more pixels are now on the other side of the line, nearer to the other new (dashed) centre, and change colour.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20H.excalidraw.png" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- .element: style="color:#999" -->
+2. Put k centres at random <!-- .element: style="color:#999" -->
+3. Assign every pixel to the nearest centre <!-- .element: style="color:#999" -->
+4. Move each centre to the mean of its pixels <!-- .element: style="color:#999" -->
+5. **Repeat 3–4 until nothing moves**
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+The centres hardly move, and no pixel changes side any more …
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" data-transition="none" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means step by step (here k = 2)
+</div>
+
+
+</div>
+
+<div class="" style="position: absolute; left: 5%; top: 17%; height: 66%; width: 90%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left">
+
+
+<div class="block">
+
+<!-- .element: style="position: absolute; left: 0%; top: 0%; height: 100%; width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center" -->
+<img src="../assets/Excalidraw/Drawing 2023-01-17 23.12.20I.excalidraw.svg" alt="" style="object-fit: scale-down">
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 6%; height: 52%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+1. Choose k, the number of clusters (here 2; in the lab 4) <!-- .element: style="color:#999" -->
+2. Put k centres at random <!-- .element: style="color:#999" -->
+3. Assign every pixel to the nearest centre <!-- .element: style="color:#999" -->
+4. Move each centre to the mean of its pixels <!-- .element: style="color:#999" -->
+5. **Repeat 3–4 until nothing moves**
+
+</div>
+
+
+<div class="block">
+
+<!-- .element: style="font-size: 38px; position: absolute; left: 53%; top: 60%; height: 40%; width: 47%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start" align="left" -->
+… so k-means stops: **2 clusters**. In Earth Engine they come out as cluster 0 and cluster 1 – numbers, not names. Check on the map what each cluster is: water, forest or a mix of classes.
+
+</div>
+
+
+</div>
+
+<style>
+.horizontal_dotted_line{
+  border-bottom: 2px dotted gray;
+} 
+</style>
+
+<div class="horizontal_dotted_line" style="position: absolute; left: 3%; top: 94%; height: 0%; width: 94%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 64%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="padding: 0 30px; box-sizing: border-box; position: absolute; left: 0%; top: 58%; height: 30%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end" align="left">
+
+
+</div>
+
+<div class="" style="position: absolute; left: 0%; top: 94%; height: 6%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
+
+© 2026 Pracownia Meteorologii<!-- .element: style="font-weight: 300" -->
+</div>
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<div class="has-light-background" style="background-color: white; padding: 0 20px; box-sizing: border-box; position: absolute; left: 0%; top: 0%; height: 10%; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left">
+
+ <div class="block">
+
+## k-means in Earth Engine
 </div>
 
 
@@ -565,12 +1339,10 @@ source: Breiman, L. (2001). Random Forests. *Machine Learning* 45, 5–32.
 
 
 
-<div class="has-light-background" style="background-color: #ffB73F; position: absolute; left: 80%; top: 53%; height: 26%; width: 13%; display: flex; flex-direction: column; align-items: center; justify-content: center" >
-</div>
 
 <div class="block">
 
-<!-- .element: style="font-size: 44px; position: absolute; left: 0%; top: 15%; height: 75%; width: 52%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left" -->
+<!-- .element: style="font-size: 40px; position: absolute; left: 0%; top: 15%; height: 75%; width: 42%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" align="left" -->
 1. Choose **k** (number of clusters) – e.g. 4, the same as your supervised classes
 2. Put k centres at random in the band space
 3. Assign every pixel to the nearest centre
@@ -580,11 +1352,10 @@ source: Breiman, L. (2001). Random Forests. *Machine Learning* 45, 5–32.
 
 
 
-<!-- TODO image: simple 2-D scatter (NIR vs red) with 4 colored clusters and centroids. Could be drawn in Excalidraw in the same style as the RF drawings. -->
 
 <div class="block">
 
-<!-- .element: style="font-size: 36px; background-color: #e8f4f8; padding: 15px; box-sizing: border-box; position: absolute; left: 55%; top: 15%; height: 75%; width: 45%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" class="has-light-background" align="left" -->
+<!-- .element: style="font-size: 36px; background-color: #e8f4f8; padding: 15px; box-sizing: border-box; position: absolute; left: 44%; top: 12%; height: 80%; width: 56%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-evenly" class="has-light-background" align="left" -->
 ```javascript
 var clusterSample = composite.sample({
   region: aoi, scale: 10, numPixels: 5000, seed: 42});
