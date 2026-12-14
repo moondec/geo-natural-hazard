@@ -275,7 +275,7 @@ Combine with lecture 3: inventory points (label 1) + random non-landslide points
 <grid drag="13 26" drop="80 53" bg="#ffB73F"/>
 
 ::: block <!-- element style="font-size:42px" align="left" drag="95 75" drop="0 15"-->
-- **Copernicus EMS** – grading maps after major landslide events (activations list, free GIS layers): [emergency.copernicus.eu](https://mapping.emergency.copernicus.eu/)
+- **Copernicus EMS** – delineation and grading maps after major events, free GIS layers; list of activations (filter *Mass movement*): [mapping.emergency.copernicus.eu/activations](https://mapping.emergency.copernicus.eu/activations/)
 - **International Charter Space and Major Disasters** – [disasterscharter.org](https://disasterscharter.org/) (activations with maps)
 - **Sentinel Asia** – Asia-Pacific disaster support: [sentinel-asia.org](https://sentinel-asia.org/)
 - **NASA Global Landslide Catalog** (points 2007–~2020, continued as COOLR) and **LHASA 2.0** nowcast: [gpm.nasa.gov/landslides](https://gpm.nasa.gov/landslides/)
