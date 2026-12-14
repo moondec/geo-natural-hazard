@@ -154,7 +154,8 @@ def sites_html():
                    for ev, aoi, epsg, win, ref, watch in LANDSLIDE_SITES)
     return ('<div class="iot-material-callout">\n<p class="iot-material-callout-title">Extra: eight events for testing the landslide script</p>\n'
             '<p>Need an event for lab 5 or for this note? Besides the cases of Handwerger et al. (2022) you can use one of these: each has a known date and a public reference inventory. '
-            'Copy the AOI box into <code>aoi</code> (<code>ee.Geometry.Rectangle([W, S, E, N])</code>), the EPSG code into <code>GRID_CRS</code> and the dates into <code>PRE_START</code> … <code>POST_END</code>. '
+            'Copy the AOI box into <code>aoi</code> (<code>ee.Geometry.Rectangle([W, S, E, N])</code>) and the dates into <code>PRE_START</code> … <code>POST_END</code>. '
+            '<code>GRID_CRS</code> is computed from the AOI centre: check that the code printed in the Console matches the EPSG code in the table. '
             'The boxes and windows are starting points, not tested answers: print the number of Sentinel-1 scenes in each window first, and start with a smaller box over the densest area – a 60 × 60 km box at 10 m is slow.</p>\n'
             '<table class="iot-material-table"><thead><tr><th>Event</th><th><code>aoi</code> [W, S, E, N] and <code>GRID_CRS</code></th>'
             f'<th>Suggested windows</th><th>Reference inventory</th><th>Watch out for</th></tr></thead><tbody>{rows}</tbody></table>\n'
