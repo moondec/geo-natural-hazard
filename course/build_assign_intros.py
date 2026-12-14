@@ -70,15 +70,16 @@ ASSIGN = {
     lead='Milestone M5 – the landslide heatmap note from lab 5, due <strong>at the start of lab 6</strong> (date and time above). A <strong>one-page note</strong> (.pdf or .docx) written to the template below, with one figure and the link to your saved script.',
     submit=[
       'Choose an event with a known date and a reference inventory: one of the cases of Handwerger et al. (2022) (Hokkaido 2018, Hiroshima 2018, Haiti 2021) or an EMS landslide activation.',
-      'Run the heatmap script with your AOI, event date, pre-event window (months), post-event window (weeks) and one Sentinel-1 orbit.',
+      'Run the heatmap script with your AOI, event date, pre-event window (months), post-event window (weeks); the script averages the ascending and descending ratios (if one direction has no post-event scene, use the other).',
       'Inspect the I_ratio layer on a known landslide and on an untouched slope and note the values.',
-      'Vary the percentile threshold (99th, 90th, 80th), the kernel radius (1–3 km) and the length of the pre-event stack; describe how the heatmap changes.',
+      'Vary the percentile threshold (99th, 95th, 90th), the kernel radius (1–3 km) and the length of the pre-event stack; describe how the heatmap changes.',
       'Overlay the reference (EMS grading map or a post-event Sentinel-2 true-colour image) and judge the agreement.',
       'Export the heatmap as GeoTIFF and write the note.'],
-    specific={'Data': ['Sentinel-1 orbit (ascending/descending), pre-event window and post-event window with the number of scenes in each', 'the reference inventory or EMS product (name, date)'],
-              'Method': ['the log-ratio formula and its sign convention (positive = darker after the event)', 'masks: slope limit, water; the percentile threshold; kernel radius and cell size', 'the I_ratio values you read on a landslide and on an untouched slope'],
+    specific={'Data': ['the Sentinel-1 orbits used (ascending, descending or their average), the pre-event and post-event windows with the number of scenes in each direction', 'the reference inventory or EMS product (name, date)'],
+              'Method': ['the log-ratio formula and its sign convention (positive = darker after the event)', 'masks: slope limit, curvature, water (applied before the percentile); the percentile threshold; kernel radius and cell size', 'the I_ratio values you read on a landslide and on an untouched slope'],
               'Results': ['the heatmap with the reference overlaid, AOI outline, scale bar'],
               'Validation and uncertainty': ['which valleys agree with the reference and which do not', 'how the heatmap changed when you moved the percentile and the kernel radius']},
+    appendix='SITES',
     check='The heatmap highlights the valleys that the reference shows as hit; I_ratio on untouched slopes stays near zero; flat valley floors are masked out; the GeoTIFF opens in QGIS with the right coordinates; the script link opens in a private browser window.'),
  6: dict(cmid=433, lesson=('fire detection and severity estimation', 403),
     lead='Milestone M6 – the burn severity map and report from lab 6, due <strong>at the start of lab 7</strong> (date and time above). One .pdf or .docx report written to the template below, with the link to your saved script.',
@@ -107,6 +108,58 @@ ASSIGN = {
               'Validation and uncertainty': ['the comparison with a reference as in the original lab (EMS, EFFIS, GFM)', 'one parameter varied and its effect']},
     check='A colleague can open your notebook or project, run all cells from top to bottom after <code>ee.Initialize(project=…)</code> (or <code>ee_Initialize()</code>) and obtain the same map and numbers; every figure has a caption; the limitations section exists.'),
 }
+
+# M5 extra: landslide events for testing the heatmap script, beyond the paper's cases. Facts and inventories checked
+# 13.12.2026 against the cited sources; AOI boxes, UTM codes and date windows are suggested starting points (not run in GEE).
+# (event, aoi [W, S, E, N], EPSG, windows, reference inventory, watch out for)
+LANDSLIDE_SITES = [
+ ('<strong>Kaikōura, New Zealand</strong> – earthquake Mw 7.8, 13 Nov 2016 11:02 UTC (14 Nov local); ~30,000 landslides',
+  '[173.13, -42.57, 173.87, -42.03]', 32759, 'PRE 2016-01-01 → 2016-11-12<br>POST 2016-11-14 → 2016-12-15',
+  'GNS Science Kaikōura 2016 landslide inventory; Massey et al. 2018, <a href="https://doi.org/10.1785/0120170305">BSSA</a>',
+  'surface rupture and coastal uplift also show as change; possible winter snow in the pre-event stack'),
+ ('<strong>Puerto Rico</strong> – Hurricane María, landfall 20 Sep 2017; up to ~965 mm of rain; ~71,000 landslides',
+  '[-66.79, 18.02, -66.21, 18.38]', 32619, 'PRE 2017-01-01 → 2017-09-05<br>POST 2017-09-21 → 2017-10-20',
+  'Hughes et al. 2019, USGS data release <a href="https://doi.org/10.5066/P9BVMD74">10.5066/P9BVMD74</a>',
+  'end the pre-event stack before Hurricane Irma (~6 Sep); wind stripped leaves from the forest everywhere, so VH drops outside landslides too'),
+ ('<strong>Papua New Guinea highlands</strong> – earthquake Mw 7.5, 25 Feb 2018 17:44 UTC; ~11,600 landslides',
+  '[142.48, -6.34, 143.02, -5.80]', 32754, 'PRE 2017-03-01 → 2018-02-24<br>POST 2018-02-26 → 2018-03-12',
+  'Tanyaş et al., DANS <a href="https://doi.org/10.17026/DANS-ZPM-A2NN">10.17026/DANS-ZPM-A2NN</a>',
+  'the best Sentinel-1 stack of these eight; aftershocks and rain kept adding landslides – keep the post-event window short; persistent cloud, so radar beats optical'),
+ ('<strong>Emilia-Romagna, Italy</strong> – rainfall 1–3 and 16–17 May 2023 (~200 mm each); ~81,000 landslides',
+  '[11.55, 43.97, 12.05, 44.33]', 32632, 'PRE 2022-06-01 → 2023-04-30<br>POST 2023-05-18 → 2023-06-15',
+  'RER2023: Berti et al. 2025, <a href="https://doi.org/10.5194/essd-17-1055-2025">ESSD</a>; Copernicus EMS EMSR664, EMSN156',
+  'the European case; most landslides are smaller than one 10 m pixel; flooded lowlands need the slope mask; spring crop changes add noise'),
+ ('<strong>São Sebastião, Brazil</strong> – rainfall 18–19 Feb 2023 (683 mm in less than 15 h); ~1,100 landslides',
+  '[-45.80, -23.84, -45.50, -23.70]', 32723, 'PRE 2022-03-01 → 2023-02-17<br>POST 2023-02-20 → 2023-03-20',
+  'Coelho et al. 2024, <a href="https://doi.org/10.1590/2317-4889202420240006">Brazilian Journal of Geology</a>; data on Zenodo (10.5281/zenodo.11120078)',
+  'small landslides on the steep Serra do Mar; narrow urban strip along the coast; only one descending track'),
+ ('<strong>Noto Peninsula, Japan</strong> – earthquake Mw 7.5, 1 Jan 2024 07:10 UTC; ≥ 2,300 landslides',
+  '[136.75, 37.25, 137.30, 37.55]', 32653, 'PRE 2023-04-01 → 2023-11-30<br>POST 2024-01-02 → 2024-02-15<br>(or POST 2024-04-01 → 2024-05-31)',
+  'GSI Japan slope-failure data; Wang et al. 2025, <a href="https://doi.org/10.1007/s11069-025-07528-1">Natural Hazards</a>',
+  'winter snow in the post-event stack gives false detections – compare with the spring window; coastal uplift; ascending data only after the event'),
+ ('<strong>Hualien, Taiwan</strong> – earthquake Mw 7.4, 2 Apr 2024 23:58 UTC (3 Apr local); ~7,000 landslides',
+  '[121.30, 23.97, 121.70, 24.33]', 32651, 'PRE 2023-04-01 → 2024-04-01<br>POST 2024-04-03 → 2024-05-01',
+  'Nava et al. 2025, <a href="https://nhess.copernicus.org/articles/25/2371/2025/">NHESS</a>; data on Zenodo (10.5281/zenodo.11519683)',
+  'deep gorges of Taroko: strong layover and radar shadow; many rockfall scars existed before the event; mask Hualien city'),
+ ('<strong>Western North Carolina, USA</strong> – Hurricane Helene, 23–27 Sep 2024 (up to ~850 mm); ~2,200 landslides',
+  '[-82.63, 35.23, -81.97, 35.77]', 32617, 'PRE 2024-05-15 → 2024-09-22<br>POST 2024-09-28 → 2024-10-25',
+  'Burgi et al. 2025, USGS preliminary inventory <a href="https://doi.org/10.5066/P14CHGKS">10.5066/P14CHGKS</a>',
+  'deciduous forest: keep both stacks in the leaf-on season; only one ascending track; wind-thrown trees and floods also change VH'),
+]
+
+def sites_html():
+    # keep each date range on one line; the column is narrow on small screens
+    nowrap = lambda w: '<br>'.join(f'<span style="white-space:nowrap">{x}</span>' for x in w.split('<br>'))
+    rows = ''.join(f'<tr><td>{ev}</td><td><code>{aoi}</code><br><code>EPSG:{epsg}</code></td><td>{nowrap(win)}</td><td>{ref}</td><td>{watch}</td></tr>'
+                   for ev, aoi, epsg, win, ref, watch in LANDSLIDE_SITES)
+    return ('<div class="iot-material-callout">\n<p class="iot-material-callout-title">Extra: eight events for testing the landslide script</p>\n'
+            '<p>Need an event for lab 5 or for this note? Besides the cases of Handwerger et al. (2022) you can use one of these: each has a known date and a public reference inventory. '
+            'Copy the AOI box into <code>aoi</code> (<code>ee.Geometry.Rectangle([W, S, E, N])</code>), the EPSG code into <code>GRID_CRS</code> and the dates into <code>PRE_START</code> … <code>POST_END</code>. '
+            'The boxes and windows are starting points, not tested answers: print the number of Sentinel-1 scenes in each window first, and start with a smaller box over the densest area – a 60 × 60 km box at 10 m is slow.</p>\n'
+            '<table class="iot-material-table"><thead><tr><th>Event</th><th><code>aoi</code> [W, S, E, N] and <code>GRID_CRS</code></th>'
+            f'<th>Suggested windows</th><th>Reference inventory</th><th>Watch out for</th></tr></thead><tbody>{rows}</tbody></table>\n'
+            '<p>More events: the list of Copernicus EMS activations, <a href="https://mapping.emergency.copernicus.eu/activations/">mapping.emergency.copernicus.eu/activations</a> (filter <em>Mass movement</em>). '
+            'EMS maps only the areas it was asked to map, so it is a reference, not a complete inventory.</p>\n</div>')
 
 # One-page note (M2, M5): four blocks; the milestone items of the report chapters are reused inside them.
 NOTE_BLOCKS = [
@@ -161,6 +214,7 @@ for n, a in ASSIGN.items():
             rubric_html(),
             a.get('extra', ''),
             '<div class="iot-material-callout iot-material-callout--check">', '<p class="iot-material-callout-title">Before you upload</p>',
-            f'<p>{a["check"]}</p>', '</div>', '</div>']
+            f'<p>{a["check"]}</p>', '</div>',
+            *([sites_html()] if a.get('appendix') == 'SITES' else []), '</div>']
     (OUT / f's{n}-assign-{a["cmid"]}.intro.html').write_text('\n'.join(body) + '\n', encoding='utf-8', newline='\n')
     print('written', f's{n}-assign-{a["cmid"]}.intro.html')
