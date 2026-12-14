@@ -4,6 +4,7 @@
 // - creates the assignments that do not exist yet (matched by the "Homework M<n>" prefix) at the end of section n,
 // - sets name (no dates in names), dates, grade and submission plugins on all of them,
 // - never sets a cut-off date: late submissions stay possible and are marked late,
+// - replaces an accepted file type list that is empty or holds types Moodle does not know (see $filetypes),
 // - sets the course start date to schedule.course_start (the anchor Moodle uses to shift dates on restore).
 // Intro texts are pushed separately from course/mcontent/s<n>-assign-<cmid>.intro.html (gpush).
 define('CLI_SCRIPT', true);
@@ -22,6 +23,11 @@ $labstart = $schedule['lab_start_time'];
 // "lab N" -> the lab day at lab_start_time; otherwise an explicit "Y-m-d H:i"
 $when = fn(string $d) => preg_match('/^lab (\d)$/', $d, $m) ? $ts($schedule['labs'][$m[1]] . ' ' . $labstart) : $ts($d);
 $moduleid = $DB->get_field('modules', 'id', ['name' => 'assign'], MUST_EXIST);
+// Only types core Moodle knows: the assignment settings form rejects unknown ones (.qgz, .ipynb) and then refuses
+// every save in the UI, which on the production server looked like edits silently not sticking.
+// M7 adds .zip for a notebook or a QGIS project; its description tells students to pack them.
+$filetypes = fn(int $n) => $n === 7 ? '.pdf,.docx,.zip' : '.pdf,.docx';
+$ftutil = new \core_form\filetypes_util();
 
 foreach ($schedule['homework'] as $n => $h) {
     $n = (int)$n;
@@ -39,7 +45,7 @@ foreach ($schedule['homework'] as $n => $h) {
         $mi->teamsubmission = 0; $mi->requireallteammemberssubmit = 0; $mi->blindmarking = 0; $mi->markingworkflow = 0; $mi->markingallocation = 0;
         $mi->attemptreopenmethod = 'none'; $mi->maxattempts = -1; $mi->completionsubmit = 0; $mi->timelimit = 0;
         $mi->assignsubmission_file_enabled = 1; $mi->assignsubmission_file_maxfiles = 2; $mi->assignsubmission_file_maxsizebytes = 0;
-        $mi->assignsubmission_file_filetypes = '.pdf,.docx,.qgz,.ipynb,.zip';
+        $mi->assignsubmission_file_filetypes = $filetypes($n);
         $mi->assignsubmission_onlinetext_enabled = (int)$h['onlinetext']; $mi->assignsubmission_onlinetext_wordlimit_enabled = 0;
         $mi->assignsubmission_comments_enabled = 1; $mi->assignfeedback_comments_enabled = 1; $mi->assignfeedback_comments_commentinline = 0;
         $mi->assignfeedback_editpdf_enabled = 0; $mi->assignfeedback_file_enabled = 0; $mi->assignfeedback_offline_enabled = 0;
@@ -57,8 +63,11 @@ foreach ($schedule['homework'] as $n => $h) {
     // every homework is a report uploaded as a file; M2 came from production with online text only
     $fileconf = ['assignment' => $existing->id, 'subtype' => 'assignsubmission', 'plugin' => 'file'];
     $DB->set_field('assign_plugin_config', 'value', 1, $fileconf + ['name' => 'enabled']);
-    if ((string)$DB->get_field('assign_plugin_config', 'value', $fileconf + ['name' => 'filetypeslist']) === '') {
-        $DB->set_field('assign_plugin_config', 'value', '.pdf,.docx', $fileconf + ['name' => 'filetypeslist']);
+    $types = (string)$DB->get_field('assign_plugin_config', 'value', $fileconf + ['name' => 'filetypeslist']);
+    if ($types === '' || $ftutil->get_unknown_file_types($types)) {
+        $want = $filetypes($n);
+        $DB->set_field('assign_plugin_config', 'value', $want, $fileconf + ['name' => 'filetypeslist']);
+        echo "M$n accepted file types: '$types' -> '$want'\n";
     }
     $cm = get_coursemodule_from_id('assign', $existing->cmid, $courseid, false, MUST_EXIST);
     $assign = new assign(context_module::instance($cm->id), $cm, $course);
