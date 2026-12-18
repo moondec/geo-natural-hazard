@@ -96,10 +96,10 @@ source: [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/); [EFFIS](https://for
 :::
 <grid drag="13 26" drop="87 75" bg="#00ced1" rotate="-15"/>
 
-::: block <!-- element style="font-size:32px" align="left" drag="50 78" drop="0 15"-->
-- A fire at 600–1000 K radiates most in the **mid-wave infrared (4 µm)**; the background at 300 K radiates most at 11 µm (Wien's law)
+::: block <!-- element style="font-size:27px" align="left" drag="50 78" drop="0 15"-->
+- A fire at 600–1000 K peaks at 3–5 µm (**mid-wave infrared**), the 300 K background near 10 µm (Wien's law); at 4 µm an 800 K fire emits ~2000× more than the background, at 11 µm only ~20× → even a fire much smaller than the pixel stands out at 4 µm
 - Algorithm: a pixel is a fire if its 4 µm brightness temperature is far above its neighbours (contextual test) and above 11 µm – day and night, through smoke, **not through clouds**
-- **VIIRS** (NOAA-20/21; Suomi-NPP delivery to FIRMS ends 2 Nov 2026): 375 m, twice a day each; **MODIS** (Terra/Aqua): 1 km, archive since 2000 (Terra science ends Feb 2027)
+- **VIIRS** (NOAA-20/21; Suomi NPP delivery to FIRMS ended 2 Nov 2026 – GEE `VNP14A1` is Suomi NPP, archive only): 375 m, twice a day each; **MODIS** (Terra/Aqua): 1 km, archive since 2000 (Terra stopped collecting data on 1 Dec 2026)
 - **FIRMS** delivers hotspots within 3 h; CSV / KML / WMS; in GEE as `FIRMS` collection (daily, 1 km) and VIIRS products
 - Use in the lab: hotspot dates = **when** the fire burned → choose the post-fire window
 :::
@@ -269,10 +269,10 @@ A time series of NBR or NDVI over the burned perimeter for several years after t
 ::: block <!-- element style="font-size:42px" align="left" drag="95 78" drop="0 15"-->
 - **Field**: Composite Burn Index (CBI) plots – the standard against which dNBR thresholds were calibrated; you will not have them, say so
 - **EFFIS** (Copernicus) – burned-area perimeters for Europe since 2003 (MODIS, ≥ 30 ha; Sentinel-2 since 2018), fire danger forecast, [forest-fire.emergency.copernicus.eu](https://forest-fire.emergency.copernicus.eu/) – your perimeter reference in Europe
-- **Copernicus EMS** grading maps after activations (Greece 2023, Portugal 2025…)
+- **Copernicus EMS** delineation and grading maps after activations (Evros, Greece 2023: EMSR686, post-fire dNBR in EMSN166; Portugal 2025: EMSR824, EMSR831)
 - **MTBS** (USA) – Monitoring Trends in Burn Severity, dNBR maps for all large US fires since 1984 – a benchmark to test your script on a known fire
 - **Global Fire Atlas / GFED** – fire size, spread, emissions, from MODIS burned area
-- In Poland: Lasy Państwowe fire database (Instytut Badawczy Leśnictwa), the April 2020 Biebrza fire (~5 300 ha) is a good Sentinel-2 case
+- In Poland: Lasy Państwowe fire database (Instytut Badawczy Leśnictwa), the Biebrza fire of 19–26 April 2020 (~5 500 ha, Copernicus EMS EMSR436) is a good Sentinel-2 case
 :::
 
 ---
